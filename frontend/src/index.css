@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-50: var(--slate-50);
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-400: var(--slate-400);
+  --color-slate-500: var(--slate-500);
+  --color-slate-600: var(--slate-600);
+  --color-slate-700: var(--slate-700);
+  --color-slate-800: var(--slate-800);
+  --color-slate-900: var(--slate-900);
+  --color-slate-950: var(--slate-950);
+
+  --color-indigo-950: var(--indigo-950);
+  --color-indigo-900: var(--indigo-900);
+  --color-indigo-400: var(--indigo-400);
+
+  --color-emerald-950: var(--emerald-950);
+  --color-emerald-900: var(--emerald-900);
+  --color-emerald-400: var(--emerald-400);
+
+  --color-rose-950: var(--rose-950);
+  --color-rose-900: var(--rose-900);
+  --color-rose-400: var(--rose-400);
+
+  --color-amber-950: var(--amber-950);
+  --color-amber-900: var(--amber-900);
+  --color-amber-400: var(--amber-400);
+  --color-amber-300: var(--amber-300);
+  --color-amber-200: var(--amber-200);
+}
+
+:root {
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #030712;
+
+  --indigo-950: #1e1b4b;
+  --indigo-900: #312e81;
+  --indigo-400: #818cf8;
+
+  --emerald-950: #064e3b;
+  --emerald-900: #065f46;
+  --emerald-400: #34d399;
+
+  --rose-950: #500724;
+  --rose-900: #4c0519;
+  --rose-400: #f87171;
+
+  --amber-950: #451a03;
+  --amber-900: #78350f;
+  --amber-400: #fbbf24;
+  --amber-300: #fcd34d;
+  --amber-200: #fde68a;
+
+  --glass-bg: rgba(17, 24, 39, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-glow-bg: rgba(17, 24, 39, 0.7);
+  --glass-glow-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.05);
+}
+
+:root.light {
+  --slate-50: #0f172a;
+  --slate-100: #1e293b;
+  --slate-200: #334155;
+  --slate-300: #475569;
+  --slate-400: #64748b;
+  --slate-500: #94a3b8;
+  --slate-600: #cbd5e1;
+  --slate-700: #cbd5e1;
+  --slate-800: #cbd5e1;
+  --slate-900: #f1f5f9;
+  --slate-950: #f8fafc;
+
+  --indigo-950: #e0e7ff;
+  --indigo-900: #c7d2fe;
+  --indigo-400: #4338ca;
+
+  --emerald-950: #d1fae5;
+  --emerald-900: #a7f3d0;
+  --emerald-400: #047857;
+
+  --rose-950: #fee2e2;
+  --rose-900: #fecaca;
+  --rose-400: #b91c1c;
+
+  --amber-950: #fef3c7;
+  --amber-900: #fde68a;
+  --amber-400: #d97706;
+  --amber-300: #b45309;
+  --amber-200: #92400e;
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-glow-bg: rgba(255, 255, 255, 0.85);
+  --glass-glow-shadow: 0 4px 30px rgba(0, 0, 0, 0.05), 0 0 15px rgba(99, 102, 241, 0.05);
+}
+
+@layer base {
+  /* Sleek Scrollbar Customization */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(3, 7, 18, 0.3);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+  }
+
+  body {
+    background-color: var(--slate-950);
+    color: var(--slate-100);
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom premium styling classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-panel-glow {
+  background: var(--glass-glow-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  box-shadow: var(--glass-glow-shadow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Print Area styling: only prints the invoice element */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  /* Hide everything on the page */
+  #root > *, .no-print {
+    display: none !important;
+  }
+  /* Show only the printable invoice wrapper */
+  .printable-area {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
