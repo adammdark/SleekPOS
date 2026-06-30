@@ -479,7 +479,7 @@ const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }
                             <span className="text-slate-500 italic">Walk-in Customer</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 max-w-[200px] truncate">
+                        <td className="py-3.5 px-4 max-w-50 truncate">
                           <span className="text-slate-300" title={sale.items.map(i => `${i.name} (${i.quantity})`).join(', ')}>
                             {sale.items.map(i => `${i.name} (x${i.quantity})`).join(', ')}
                           </span>

@@ -285,7 +285,7 @@ const POSDashboard = ({ products, onSaleCompleted, showToast }) => {
           </div>
 
           {/* Cart list items */}
-          <div className="p-4 overflow-y-auto max-h-[30vh] divide-y divide-slate-800/40 min-h-[150px]">
+          <div className="p-4 overflow-y-auto max-h-[30vh] divide-y divide-slate-800/40 min-h-37.5">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-2 text-slate-500 py-8">
                 <ShoppingCart className="h-8 w-8 opacity-25" />
