@@ -8,7 +8,7 @@ import productRouter from './routes/product.routes.js';
 import saleRouter from './routes/sale.routes.js';
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5000;
 
 // Enable CORS for frontend requests
 app.use(cors());
@@ -35,7 +35,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 async function startServer() {
   await connectDB();
   app.listen(port, () => {
-    console.log(`Backend server is running on http://localhost:${port}`);
+    console.log(`Backend server is running on http://localhost:${port}`); 
   });
 }
 
