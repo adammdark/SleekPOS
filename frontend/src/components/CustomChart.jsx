@@ -179,7 +179,7 @@ export const TopProductsChart = ({ data }) => {
             <div className="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800/40">
               {/* Bar Fill */}
               <div 
-                className="h-full bg-gradient-to-r from-indigo-600 to-indigo-400 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-linear-to-r from-indigo-600 to-indigo-400 rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${percentage}%` }}
               ></div>
             </div>
