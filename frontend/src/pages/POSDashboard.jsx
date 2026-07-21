@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react'
 import { ShoppingCart, Search, Trash2, Plus, Minus, CreditCard, User, Phone, CheckCircle, Ban } from 'lucide-react'
 import InvoicePrinter from '../components/InvoicePrinter.jsx'
 
+const API_BASE_URL = import.meta.env.VITE_SERVER_URL || ''
+
 const POSDashboard = ({ products, onSaleCompleted, showToast }) => {
   const [cart, setCart] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
@@ -122,7 +124,7 @@ const POSDashboard = ({ products, onSaleCompleted, showToast }) => {
 
     setIsSubmitting(true)
     try {
-      const response = await fetch('/api/sales', {
+      const response = await fetch(`${API_BASE_URL}/api/sales`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

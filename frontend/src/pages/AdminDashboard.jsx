@@ -3,6 +3,8 @@ import { Plus, Edit2, Trash2, ArrowUpRight, TrendingUp, AlertTriangle, Layers, C
 import { SalesTrendChart, TopProductsChart } from '../components/CustomChart.jsx'
 import InvoicePrinter from '../components/InvoicePrinter.jsx'
 
+const API_BASE_URL = import.meta.env.VITE_SERVER_URL || ''
+
 const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }) => {
   const [activeTab, setActiveTab] = useState('overview') // 'overview', 'inventory', 'sales'
   
@@ -31,7 +33,7 @@ const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }
   const handleAddProduct = async (e) => {
     e.preventDefault()
     try {
-      const response = await fetch('/api/products', {
+      const response = await fetch(`${API_BASE_URL}/api/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -55,7 +57,7 @@ const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }
     e.preventDefault()
     if (!selectedProduct) return
     try {
-      const response = await fetch(`/api/products/${selectedProduct._id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/products/${selectedProduct._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -86,7 +88,7 @@ const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }
     e.preventDefault()
     if (!selectedProduct || !stockReceivedQty) return
     try {
-      const response = await fetch(`/api/products/${selectedProduct._id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/products/${selectedProduct._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -111,7 +113,7 @@ const AdminDashboard = ({ products, sales, stats, onProductsUpdated, showToast }
   const handleDeleteProduct = async (id, name) => {
     if (!window.confirm(`Are you sure you want to delete "${name}"?`)) return
     try {
-      const response = await fetch(`/api/products/${id}`, { method: 'DELETE' })
+      const response = await fetch(`${API_BASE_URL}/api/products/${id}`, { method: 'DELETE' })
       if (response.ok) {
         showToast(`Product "${name}" deleted.`, 'success')
         onProductsUpdated()

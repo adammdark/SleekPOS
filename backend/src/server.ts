@@ -18,7 +18,7 @@ app.use(express.json());
 
 // Register API Routes
 app.use('/api/products', productRouter);
-app.use('/api/sales', saleRouter);
+app.use('/api/sales', saleRouter); 
 
 // Health check endpoint
 app.get('/health', (req, res) => {

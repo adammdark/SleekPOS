@@ -6,14 +6,4 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-  ],
-  server: {
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: `https://sleekpos.onrender.com`,
-        changeOrigin: true,
-      }
-    }
-  }
-})
+]})

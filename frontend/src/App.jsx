@@ -3,6 +3,8 @@ import Navbar from './components/Navbar.jsx'
 import POSDashboard from './pages/POSDashboard.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
 
+const API_BASE_URL = import.meta.env.VITE_SERVER_URL || ''
+
 const App = () => {
   const [role, setRole] = useState('pos') // 'pos' or 'admin'
   const [products, setProducts] = useState([])
@@ -44,7 +46,7 @@ const App = () => {
   // Fetch all products
   const fetchProducts = async () => {
     try {
-      const res = await fetch('/api/products')
+      const res = await fetch(`${API_BASE_URL}/api/products`)
       if (res.ok) {
         const data = await res.json()
         setProducts(data)
@@ -61,7 +63,7 @@ const App = () => {
   // Fetch all sales invoices
   const fetchSales = async () => {
     try {
-      const res = await fetch('/api/sales')
+      const res = await fetch(`${API_BASE_URL}/api/sales`)
       if (res.ok) {
         const data = await res.json()
         setSales(data)
@@ -74,7 +76,7 @@ const App = () => {
   // Fetch dashboard aggregates
   const fetchStats = async () => {
     try {
-      const res = await fetch('/api/sales/stats')
+      const res = await fetch(`${API_BASE_URL}/api/sales/stats`)
       if (res.ok) {
         const data = await res.json()
         setStats(data)
